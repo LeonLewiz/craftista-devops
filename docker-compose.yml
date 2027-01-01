@@ -1,0 +1,48 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    container_name: craftista-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - catalogue
+      - recco
+      - voting
+    networks:
+      - craftista-net
+    restart: unless-stopped
+
+  catalogue:
+    build:
+      context: ./catalogue
+    container_name: craftista-catalogue
+    expose:
+      - "5000"
+    networks:
+      - craftista-net
+    restart: unless-stopped
+
+  recco:
+    build:
+      context: ./recommendation
+    container_name: craftista-recco
+    expose:
+      - "8080"
+    networks:
+      - craftista-net
+    restart: unless-stopped
+
+  voting:
+    build:
+      context: ./voting
+    container_name: craftista-voting
+    expose:
+      - "8080"
+    networks:
+      - craftista-net
+    restart: unless-stopped
+
+networks:
+  craftista-net:
+    driver: bridge
